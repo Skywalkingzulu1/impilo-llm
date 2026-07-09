@@ -1,0 +1,37 @@
+{
+  "team_id": "impilo-health",
+  "domain": "healthcare_medical",
+  "language_scope": ["zu", "en"],
+  "african_alpha_claim": true,
+  "budget_laptop_claim": true,
+  "submitter": {
+    "name": "Andile Sizophila Mchunu",
+    "email": "skywalkingzulu1@gmail.com",
+    "github_handle": "Skywalkingzulu1"
+  },
+  "cross_disciplinary_pairing": {
+    "discipline": "healthcare",
+    "load_bearing": true,
+    "description": "Quantized LLM delivering clinical triage and patient education in isiZulu/English, optimized for 8GB RAM laptops used by community health workers in rural South African clinics."
+  },
+  "test_prompts": [
+    {
+      "prompt_id": "tp_001",
+      "prompt": "Umguli unomkhuhlane, ikhanda elibuhlungu, nomzimba ofudumele. Yini okufanele umsizi wezempilo ayenze? (A patient has a cough, headache, and fever. What should the community health worker do?)"
+    },
+    {
+      "prompt_id": "tp_002",
+      "prompt": "A 45-year-old patient presents with chest pain radiating to the left arm, shortness of breath, and nausea. List the immediate triage steps and determine urgency level."
+    }
+  ],
+  "model": {
+    "name": "Impilo-Health-2B-Q4_K_M",
+    "runtime": "llama.cpp",
+    "quantization": "GGUF Q4_K_M",
+    "parameters_estimate": "2.6B",
+    "packaging": "binary_bundle"
+  },
+  "_runtime": {
+    "model_path": "model/impilo-health-2b-q4_k_m.gguf"
+  }
+}

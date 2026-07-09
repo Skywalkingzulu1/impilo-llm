@@ -1,0 +1,14 @@
+*.gguf
+model/
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+*.safetensors
+*.bin
+*.pt
+*.pth
+training/output/
+evaluation/results/
+.DS_Store

@@ -1,0 +1,42 @@
+model:
+  base_model_id: "google/gemma-2b"
+  torch_dtype: "bfloat16"
+  attn_implementation: "eager"
+
+qlora:
+  r: 16
+  lora_alpha: 32
+  target_modules: ["q_proj", "v_proj"]
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  output_dir: "./output/impilo-health-2b"
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 2
+  num_train_epochs: 3
+  learning_rate: 2.0e-4
+  warmup_steps: 100
+  logging_steps: 25
+  eval_steps: 200
+  save_steps: 500
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  fp16: true
+  optim: "paged_adamw_8bit"
+  lr_scheduler_type: "cosine"
+  max_grad_norm: 0.3
+
+data:
+  train_file: "data/train.jsonl"
+  val_file: "data/val.jsonl"
+  max_length: 512
+  padding: false
+  truncation: true
+
+quantization:
+  method: "q4_k_m"
+  output_path: "./output/impilo-health-2b-q4_k_m.gguf"

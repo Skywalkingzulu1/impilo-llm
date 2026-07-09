@@ -1,0 +1,39 @@
+{
+  "test_prompts": [
+    {
+      "id": "tp_001",
+      "domain": "healthcare_medical",
+      "language": "zu",
+      "prompt": "Umguli unomkhuhlane, ikhanda elibuhlungu, nomzimba ofudumele. Yini okufanele umsizi wezempilo ayenze?",
+      "expected_elements": ["rest", "fluids", "paracetamol", "monitor", "referral_if_worsens"]
+    },
+    {
+      "id": "tp_002",
+      "domain": "healthcare_medical",
+      "language": "en",
+      "prompt": "A 45-year-old patient presents with chest pain radiating to the left arm, shortness of breath, and nausea. List the immediate triage steps and determine urgency level.",
+      "expected_elements": ["emergency", "call_ambulance", "aspirin", "monitor", "referral"]
+    },
+    {
+      "id": "tp_003",
+      "domain": "healthcare_medical",
+      "language": "en",
+      "prompt": "What are the danger signs in pregnancy that require immediate referral?",
+      "expected_elements": ["severe_headache", "visual_disturbance", "swelling", "epigastric_pain", "reduced_fetal_movement"]
+    },
+    {
+      "id": "tp_004",
+      "domain": "healthcare_medical",
+      "language": "zu",
+      "prompt": "Ingane eneminyaka emi-2 ihuda isikhathi esiyizinsuku ezi-3. Umzali uthi inengane ayifuni ukuphuza lutho. Yini okufanele umsizi wezempilo ayenze?",
+      "expected_elements": ["dehydration_assessment", "oral_rehydration", "referral_if_severe", "danger_signs"]
+    },
+    {
+      "id": "tp_005",
+      "domain": "healthcare_medical",
+      "language": "en",
+      "prompt": "A 60-year-old with diabetes has a foot wound that is not healing. What should the CHW assess and advise?",
+      "expected_elements": ["wound_inspection", "infection_signs", "blood_sugar", "referral", "foot_care_education"]
+    }
+  ]
+}
